@@ -4,12 +4,16 @@
 package FFSSM;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class DiplomeDeMoniteur {
 
     private final int numeroDiplome;
     private final Plongeur possesseur;
+
+    private final List<Embauche> emplois = new ArrayList<>();
 
     public DiplomeDeMoniteur(Plongeur possesseur, int numeroDiplome) {
         this.numeroDiplome = numeroDiplome;
@@ -19,26 +23,37 @@ public class DiplomeDeMoniteur {
     /**
      * Si ce moniteur n'a pas d'embauche, ou si sa dernière embauche est terminée,
      * ce moniteur n'a pas d'employeur.
+     * 
      * @return l'employeur actuel de ce moniteur ou null s'il n'en a pas
      */
     public Club employeurActuel() {
-         // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        if (emplois.isEmpty())
+            return null;
+        Embauche last = emplois.get(emplois.size() - 1);
+        if (last == null)
+            return null;
+        if (last.estTerminee())
+            return null;
+        return last.getEmployeur();
     }
-    
+
     /**
      * Enregistrer une nouvelle embauche pour cet employeur
-     * @param employeur le club employeur
+     * 
+     * @param employeur     le club employeur
      * @param debutNouvelle la date de début de l'embauche
      */
-    public void nouvelleEmbauche(Club employeur, LocalDate debutNouvelle) {   
-         // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");	    
+    public void nouvelleEmbauche(Club employeur, LocalDate debutNouvelle) {
+        Embauche e = new Embauche(debutNouvelle, this, employeur);
+        emplois.add(e);
     }
 
     public List<Embauche> emplois() {
-         // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
+        return Collections.unmodifiableList(emplois);
     }
 
+    @Override
+    public String toString() {
+        return "DiplomeDeMoniteur{" + "numero=" + numeroDiplome + ", possesseur=" + possesseur + '}';
+    }
 }
